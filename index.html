@@ -233,31 +233,24 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
 .soft-panel-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0}
 .soft-panel>*:not(.soft-panel-bg){position:relative;z-index:1}
 
-/* Плашка ресурсов: 4 вертикальные колонки по тирам (без полос, без рамок, без подсветки при наведении) */
-#resource-panel{padding:9px 8px 8px}
-.res-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;align-items:stretch}
+/* Независимые колонки ресурсов без общей плашки: растут снизу вверх по количеству ресурсов и не кликаются */
+#resource-panel{padding:0;background:transparent;box-shadow:none}
+.res-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;align-items:end}
 .res-col{
   --tc:#b5aacf;
   position:relative;overflow:hidden;
-  display:flex;flex-direction:column;gap:3px;padding:4px 3px 5px;
-  background:transparent;border:none;box-shadow:none
+  display:flex;flex-direction:column;padding:6px 4px;
+  background:transparent;border:none;box-shadow:none;cursor:default
 }
 .res-col[data-tier="1"]{--tc:var(--t1-soft)}
 .res-col[data-tier="2"]{--tc:var(--t2-soft)}
 .res-col[data-tier="3"]{--tc:var(--t3-soft)}
 .res-col[data-tier="4"]{--tc:var(--t4-soft)}
-.res-col-head{
-  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
-  font-family:var(--f-px);font-size:.76em;font-weight:700;letter-spacing:1.2px;line-height:1;
-  color:var(--tc);opacity:.78;padding:1px 0 4px;margin-bottom:1px;cursor:pointer;
-  border:none;text-shadow:0 1px 0 #120e1e
-}
-.res-col.active-tier .res-col-head{opacity:1}
-.res-col-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px;flex:1}
+.res-col-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px}
 .res-item{
   display:flex;align-items:center;justify-content:space-between;gap:2px;
   padding:2px 2px;font-family:var(--f-px);font-weight:700;font-size:.82em;line-height:1;
-  white-space:nowrap;color:#f2eadb
+  white-space:nowrap;color:#f2eadb;cursor:default
 }
 .res-item.is-zero{opacity:.66}
 .res-ic{display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -374,10 +367,9 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
   #event-banner{top:22%;width:96vw;height:96px}.eb-inner{max-width:84%;padding:6px 12px}.eb-title{font-size:1.6em}.eb-detail{font-size:.84em}
   #game-toast{bottom:206px;max-width:min(94vw,360px)}#toast-txt{font-size:.92rem}
   #build-dock{bottom:0;left:0;width:100%;z-index:200;gap:4px;padding:0 6px 6px;max-height:46vh}
-  #resource-panel{padding:6px 6px 5px}
-  .res-cols{gap:4px}
-  .res-col{padding:3px 4px 4px;gap:2px}
-  .res-col-head{font-size:.7em;padding-bottom:2px}
+  #resource-panel{padding:0}
+  .res-cols{gap:4px;align-items:end}
+  .res-col{padding:4px 4px}
   .res-item{font-size:.78em;padding:1px 1px}
   .res-ic img.gi{width:14px;height:14px}
   #build-menu-container{width:100%;padding:7px 8px 8px;gap:5px}
@@ -559,11 +551,6 @@ const PX_BTN_PAL={
   room_wait:['#3f3557','#2e2743','#211c33','#161324'],
   room_off:['#312b42','#252034','#1b1728','#14111f'],
   pass_turn:['#823449','#632639','#471c2c','#301320'],
-  res_idle:['#1c172e','#171326','#131020','#100d1b'],
-  t1_res:['#243b3e','#1c2b33','#161f29','#121622'],
-  t2_res:['#23344d','#1b273c','#151d2f','#111524'],
-  t3_res:['#33244a','#261b3a','#1c142d','#140f21'],
-  t4_res:['#3d2f36','#2e232d','#201825','#16111e'],
   tab_idle:['#26203b','#1e1930','#161326','#110e1d'],
   t1_tab:['#3e695c','#2e4d49','#20343a','#151f2b'],
   t2_tab:['#3a5b7d','#2b4361','#1e2e47','#151d30'],
@@ -863,15 +850,7 @@ function paintPixelGrad(cv,pal,P=UI_PX){
 }
 
 function paintDockButtons(){
-  if(!bldMounted)return;
-  if(dockResEl){
-    dockResEl.querySelectorAll('.res-col').forEach(col=>{
-      const cv=col.querySelector('.px-grad-bg');
-      const pal=col.classList.contains('active-tier')?(PX_BTN_PAL['t'+col.dataset.tier+'_res']||PX_BTN_PAL.t1_res):PX_BTN_PAL.res_idle;
-      paintPixelGrad(cv,pal,UI_PX);
-    });
-  }
-  if(!dockBuildEl)return;
+  if(!bldMounted||!dockBuildEl)return;
   dockBuildEl.querySelectorAll('.tab-btn').forEach(btn=>{
     const cv=btn.querySelector('.px-grad-bg');
     const pal=btn.classList.contains('active')?(PX_BTN_PAL['t'+btn.dataset.tier+'_tab']||PX_BTN_PAL.t1_tab):PX_BTN_PAL.tab_idle;
@@ -886,7 +865,11 @@ function paintDockButtons(){
 }
 function layoutDockPanels(){
   if(!bldMounted)return;
-  paintSoftPanel(dockResEl,'res');
+  if(dockResEl){
+    dockResEl.querySelectorAll('.res-col').forEach(col=>{
+      paintSoftPanel(col,'t'+col.dataset.tier);
+    });
+  }
   paintSoftPanel(dockBuildEl,'t'+dockTierIdx);
   paintDockButtons();
 }
@@ -1352,11 +1335,6 @@ function switchTab(t){
   $('tab-btn-'+tab[0])?.classList.add('active');
   document.querySelector('#build-menu-container .group-'+tab[0])?.classList.add('active');
   if(dockBuildEl)dockBuildEl.dataset.tier=String(dockTierIdx);
-  if(dockResEl){
-    dockResEl.querySelectorAll('.res-col').forEach(col=>{
-      col.classList.toggle('active-tier',Number(col.dataset.tier)===dockTierIdx);
-    });
-  }
   requestAnimationFrame(layoutDockPanels);
 }
 function refreshBuildIcons(){const col=myCol();for(let i=0;i<ITEMS.length;i++)ITEMS[i].firstElementChild.innerHTML=bldIcon(ITEMS[i].dataset.type,col)}
@@ -1397,13 +1375,12 @@ function mountBuildUI(){
 
   const dock=document.createElement('div');dock.id='build-dock';
 
-  /* Панель ресурсов: 4 вертикальные колонки — по одной на каждый тир */
-  const rp=document.createElement('div');rp.id='resource-panel';rp.className='soft-panel';
-  rp.innerHTML=`<canvas class="soft-panel-bg" aria-hidden="true"></canvas><div class="res-cols">${RES_GROUPS.map((g,i)=>{
-    const tab=TABS[i],tier=i+1;
-    return `<div class="res-col${i===0?' active-tier':''}" data-tier="${tier}" data-tab="${tab[0]}">`
-      +`<canvas class="px-grad-bg" aria-hidden="true"></canvas>`
-      +`<div class="res-col-head" data-tab="${tab[0]}">${tab[1]}</div>`
+  /* Независимые колонки ресурсов без общей плашки и без кнопок */
+  const rp=document.createElement('div');rp.id='resource-panel';
+  rp.innerHTML=`<div class="res-cols">${RES_GROUPS.map((g,i)=>{
+    const tier=i+1;
+    return `<div class="res-col soft-panel" data-tier="${tier}">`
+      +`<canvas class="soft-panel-bg" aria-hidden="true"></canvas>`
       +`<div class="res-col-list">${g.map(k=>`<div class="res-item is-zero" title="${RES[k][1]}"><span class="res-ic">${RES[k][0]}</span><span class="res-nums"><span class="res-val" id="res-${k}-val">0</span><span class="res-max" id="res-${k}-max">/5</span></span></div>`).join('')}</div>`
       +`</div>`;
   }).join('')}</div>`;
@@ -1441,11 +1418,6 @@ function mountBuildUI(){
     else if(a==='paper')processPaper(+arg);
   });
 
-  /* Клик по шапке колонки ресурсов переключает соответствующий тир строительства */
-  rp.addEventListener('click',e=>{
-    const head=e.target.closest('.res-col-head');
-    if(head&&head.dataset.tab)switchTab(head.dataset.tab);
-  });
   mc.querySelector('.menu-tabs').addEventListener('click',e=>{const tb=e.target.closest('.tab-btn');if(tb)switchTab(tb.dataset.tab)});
 
   dragZone.addEventListener('pointerdown',e=>{
@@ -1466,6 +1438,7 @@ function mountBuildUI(){
   if(typeof ResizeObserver!=='undefined'){
     dockResizeObs=new ResizeObserver(()=>layoutDockPanels());
     dockResizeObs.observe(rp);dockResizeObs.observe(mc);
+    rp.querySelectorAll('.res-col').forEach(col=>dockResizeObs.observe(col));
   }
   requestAnimationFrame(layoutDockPanels);
 }
