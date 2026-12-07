@@ -66,13 +66,27 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
   text-shadow:0 1px 0 #100c1b,0 0 12px var(--tb-glow);
   transition:color .2s ease,text-shadow .2s ease
 }
-.turn-ap{
+.turn-ap-flames{
   display:inline-flex;align-items:center;gap:3px;
-  padding:2px 6px;font-family:var(--f-px);font-size:.82em;font-weight:700;letter-spacing:.6px;line-height:1;
-  color:var(--tb-accent);background:rgba(12,10,22,.56);
-  box-shadow:none;white-space:nowrap
+  padding:0 2px;line-height:1;white-space:nowrap
 }
-.turn-ap img.gi{width:13px;height:13px;vertical-align:0}
+.ap-flame-cv{
+  width:18px;height:22px;display:block;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+  transition:filter .25s ease,opacity .25s ease
+}
+.ap-flame-cv.is-lit{
+  opacity:1;
+  filter:drop-shadow(0 0 5px rgba(110,224,168,.55))
+}
+.ap-flame-cv.is-snuff{
+  opacity:.9;
+  filter:drop-shadow(0 0 3px rgba(110,224,168,.2))
+}
+.ap-flame-cv.is-out{
+  opacity:.62;
+  filter:none
+}
 .turn-timer{
   display:inline-flex;align-items:baseline;justify-content:center;
   padding:4px 9px;min-width:62px;
@@ -297,8 +311,6 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
 }
 .build-item:hover{transform:translateY(-1px);filter:brightness(1.22);opacity:1;box-shadow:none}
 .build-item:active{transform:translateY(1px);filter:brightness(.94)}
-.build-item.is-dim{opacity:.62}
-.build-item.is-dim:hover{opacity:.96}
 .build-item[data-type$="_t2"]::before,.build-item[data-type$="_t3"]::before,.build-item[data-type$="_t4"]::before{
   content:'⬆';position:absolute;top:3px;left:4px;font-size:10px;line-height:1;
   font-weight:700;color:var(--t1-soft);opacity:.85;z-index:6;pointer-events:none;text-shadow:0 1px 0 #100c1b
@@ -350,6 +362,46 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
 .tt-row{display:flex;justify-content:space-between;align-items:center}
 .tt-ok{color:var(--t1-soft);font-weight:700}.tt-miss{color:#e6929a;font-weight:700}
 .tt-foot{display:flex;justify-content:flex-start;align-items:center;gap:6px;font-size:.9em;color:#9b92b5;padding:0;border:none}
+
+/* Меню зданий в единой мягкой пиксельной стилистике */
+#bld-modal .modal-content{
+  --bm-tc:var(--t1-soft);--bm-bg:var(--t1-bg);
+  padding:15px 15px 13px;gap:10px;background:transparent;border:none;box-shadow:none;
+  filter:drop-shadow(0 12px 26px rgba(6,4,14,.62))
+}
+#bld-modal-card[data-tier="1"]{--bm-tc:var(--t1-soft);--bm-bg:var(--t1-bg)}
+#bld-modal-card[data-tier="2"]{--bm-tc:var(--t2-soft);--bm-bg:var(--t2-bg)}
+#bld-modal-card[data-tier="3"]{--bm-tc:var(--t3-soft);--bm-bg:var(--t3-bg)}
+#bld-modal-card[data-tier="4"]{--bm-tc:var(--t4-soft);--bm-bg:var(--t4-bg)}
+#bld-modal .modal-head{padding:0;border:none;gap:8px}
+#bld-modal .modal-head h2{font-size:1.22em;color:var(--bm-tc);letter-spacing:.8px;text-shadow:0 1px 0 #141022}
+#bld-modal .modal-res-header{background:rgba(13,11,24,.48);box-shadow:none;padding:6px 10px;gap:8px 12px}
+#bld-modal .m-res-item{font-size:.88em;color:#f2eadb;text-shadow:0 1px 0 #120e1e}
+#bld-modal .m-res-val.highlight{color:var(--bm-tc)}
+#bld-modal .promo-options{gap:7px;max-height:56vh;overflow-y:auto}
+#bld-modal .promo-btn{
+  position:relative;overflow:hidden;min-height:48px;flex-shrink:0;padding:8px 12px;
+  background:transparent;border:none;box-shadow:none;
+  transition:transform .1s ease,filter .15s ease
+}
+#bld-modal .promo-btn:hover{transform:translateY(-1px);filter:brightness(1.18)}
+#bld-modal .promo-btn:active{transform:translateY(1px);filter:brightness(.94)}
+#bld-modal .promo-btn .btn-left,#bld-modal .promo-btn .btn-right{position:relative;z-index:1}
+#bld-modal .btn-icon{filter:drop-shadow(0 2px 0 rgba(9,7,14,.72))}
+#bld-modal .btn-title{color:#f6eedc;text-shadow:0 1px 0 #120e1e}
+#bld-modal .btn-sub{color:#a89ec2;font-size:.86em}
+#bld-modal .res-badge{background:rgba(12,10,22,.56);box-shadow:none;padding:3px 7px;font-size:.9em;color:#f2eadb;text-shadow:0 1px 0 #100c1b}
+#bld-modal .res-badge.miss{background:var(--del-bg);color:#e6929a}
+#bld-modal .res-arrow{color:var(--bm-tc)}
+#bld-modal .btn-cancel{
+  position:relative;overflow:hidden;padding:8px 12px;
+  background:transparent;border:none;box-shadow:none;
+  color:#cfc6de;letter-spacing:.8px;text-shadow:0 1px 0 #120e1e;
+  transition:transform .08s ease,filter .15s ease,color .15s ease
+}
+#bld-modal .btn-cancel:hover{color:#faf2e1;filter:brightness(1.18)}
+#bld-modal .btn-cancel:active{transform:translateY(1px);filter:brightness(.94);box-shadow:none}
+#bld-modal .btn-cancel-lbl{position:relative;z-index:1}
 
 @media(min-width:769px){
   #build-dock{left:14px;top:50%;transform:translateY(-50%);width:clamp(226px,18.8vw,248px);max-height:94vh}
@@ -407,7 +459,7 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
 <div id="promotion-modal" class="modal-overlay hidden"><div class="modal-content px-panel"><div class="modal-head"><h2 style="color:var(--accent)">ПРЕВРАЩЕНИЕ</h2></div><div class="promo-options" id="promo-options-container"></div></div></div>
 <div id="victory-modal" class="modal-overlay hidden"><div class="modal-content px-panel" style="text-align:center"><div id="victory-title" style="font-family:var(--f-px);font-size:2.2em;font-weight:700;margin:14px 0"></div><button onclick="location.reload()" style="background:var(--accent);color:#141008;padding:12px 24px">Сыграть ещё раз</button></div></div>
 
-<div id="room-badge" class="soft-panel" data-state="ok" onclick="copyRoomCode()" title="Нажмите, чтобы скопировать код комнаты">
+<div id="room-badge" class="soft-panel" data-state="ok" onclick="copyRoomCode()">
   <canvas id="room-badge-bg" class="soft-panel-bg" aria-hidden="true"></canvas>
   <div class="room-badge-inner">
     <span class="room-flame-wrap" aria-hidden="true">
@@ -426,11 +478,11 @@ button:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #120f1c,inset
   <div id="turn-bar" class="soft-panel" data-turn="wait">
     <canvas id="turn-bar-bg" class="soft-panel-bg" aria-hidden="true"></canvas>
     <div class="turn-bar-inner">
+      <div id="turn-ap-flames" class="turn-ap-flames hidden"></div>
       <div class="turn-status-wrap" id="turn-status-wrap">
         <span id="status">ОЖИДАНИЕ</span>
-        <span id="turn-ap" class="turn-ap hidden"></span>
       </div>
-      <div id="turn-timer" class="turn-timer is-idle" title="Время с начала вашего хода">
+      <div id="turn-timer" class="turn-timer is-idle">
         <span class="tt-main" id="turn-timer-sec">00</span><span class="tt-dot">.</span><span class="tt-ms" id="turn-timer-ms">00</span>
       </div>
       <div class="ui-actions"><button id="btn-pass-turn" type="button" onclick="passTurn()"><canvas id="btn-pass-bg" class="px-grad-bg" aria-hidden="true"></canvas><span class="btn-pass-lbl">Конец хода</span></button></div>
@@ -451,23 +503,29 @@ SVG_NS='http://www.w3.org/2000/svg',TINTS=new Set(),TINT_DEFS=$('tint-defs').fir
 SPR_BASE='Sprites/',PFX='chess-p2p-',
 /* Единый размер пикселя для всех менюшек, плашек, кнопок, подсказки и огонька */
 UI_PX=2,
-BLD=new Set(['hq','hq_t2','hq_t3','hq_t4','camp','academy','workshop','armory','lumber','lumber_t2','lumber_t3','lumber_t4','mine','mine_t2','mine_t3','mine_t4','papermill','farm','tower','tower_t2','tower_t3','tower_t4','warehouse']),
-INTERACTIVE=new Set(['camp','academy','workshop','armory','papermill']),
+BLD=new Set(['hq','hq_t2','hq_t3','hq_t4','camp','control','control_t2','control_t3','control_t4','academy','workshop','armory','lumber','lumber_t2','lumber_t3','lumber_t4','mine','mine_t2','mine_t3','mine_t4','papermill','farm','tower','tower_t2','tower_t3','tower_t4','warehouse']),
+INTERACTIVE=new Set(['camp','control','control_t2','control_t3','control_t4','academy','workshop','armory','papermill']),
 STORE_BLD=new Set(['academy','armory']),
 TIER_COL={w:['#e8505b','#4cd97b','#56c2ff','#c77dff','#f5c542'],b:['#f00f26','#14c856','#0b92f9','#a036f2','#f5c000']},
-SPR={demolish:'Warfare_Dynamite_Sticks_Explosives_Bundle',hq:'Map_Markers_Building_Home_House',hq_t2:'Map_Markers_Building_Castle_Fortress_City',hq_t3:'Map_Markers_Building_Castle_Fortress_City_Roof',hq_t4:'Map_Markers_Satellite_Dish',lumber:'Tools_Crafting_Woodcutting_Saw_Lumberjack',lumber_t2:'Map_Markers_Tree_Forest',lumber_t3:'Alchemy_Alembic_Crafting_Brewing_Station_Full',lumber_t4:'Weather_Biohazard_Biological_Danger_Sign',mine:'Tools_Crafting_Mining_Pickaxe',mine_t2:'Travel_Mining_Minecart',mine_t3:'Travel_Mining_Minecart_Full_Gold_Ore_Gemstones',mine_t4:'Weather_Atomic_Energy_Nuclear_Power_Plant',farm:'Map_Markers_Building_Windmill_Farms',camp:'Map_Markers_Building_Tent_Campsite',academy:'Tools_Crafting_Books_Library',papermill:'Tools_Crafting_Writing_Parchment_Scroll_Document_Quill_Pen',warehouse:'Tools_Crafting_Box_Crate_Shipping',tower:'Map_Markers_Building_Outpost_Tower_Lookout',tower_t2:'Map_Markers_Building_Tower',tower_t3:'Map_Markers_Building_Tower_Roof',tower_t4:'Map_Markers_Building_Lighthouse',workshop:'Software_Options_Settings_Cogwheel_Gear_Mechanics',armory:'Tools_Crafting_Smithing_Hammer'},
-UPG={hq_t2:'hq',hq_t3:'hq_t2',hq_t4:'hq_t3',lumber_t2:'lumber',lumber_t3:'lumber_t2',lumber_t4:'lumber_t3',mine_t2:'mine',mine_t3:'mine_t2',mine_t4:'mine_t3',tower_t2:'tower',tower_t3:'tower_t2',tower_t4:'tower_t3'},
-COSTS={hq:{wood:4,stone:4},camp:{wood:3},lumber:{},mine:{},demolish:{},farm:{wood:2},tower:{wood:2,stone:2},tower_t2:{stone:5,metal:2},lumber_t2:{wood:4,stone:2},mine_t2:{wood:2,stone:4},academy:{wood:4,stone:4,metal:2},warehouse:{wood:2,stone:2,metal:2,cedar:2},hq_t2:{wood:4,stone:4,metal:4,cedar:4},papermill:{wood:4,stone:2,metal:2,cedar:4},tower_t3:{stone:5,metal:5,gem:2},lumber_t3:{wood:4,stone:4,metal:4,cedar:2},mine_t3:{wood:4,stone:4,metal:2,cedar:4},hq_t3:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:4},workshop:{wood:4,stone:4,metal:4,cedar:4},tower_t4:{stone:5,metal:5,gem:5,uranium:2,chemical:2},lumber_t4:{wood:4,stone:4,metal:4,cedar:4,gem:2,polymer:4},mine_t4:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:2},armory:{wood:4,stone:4,food:4,metal:4,cedar:4,paper:4,gem:4,polymer:4,uranium:4,chemical:4},hq_t4:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:4,uranium:4,chemical:4}},
-LIMITS={hq:1,camp:1,academy:1,workshop:1,armory:1,papermill:1,lumber:1,mine:1,farm:1,tower:4,warehouse:1},
+SPR={demolish:'Warfare_Dynamite_Sticks_Explosives_Bundle',hq:'Map_Markers_Building_Home_House',hq_t2:'Map_Markers_Building_Castle_Fortress_City',hq_t3:'Map_Markers_Building_Castle_Fortress_City_Roof',hq_t4:'Map_Markers_Satellite_Dish',lumber:'Tools_Crafting_Woodcutting_Saw_Lumberjack',lumber_t2:'Map_Markers_Tree_Forest',lumber_t3:'Alchemy_Alembic_Crafting_Brewing_Station_Full',lumber_t4:'Weather_Biohazard_Biological_Danger_Sign',mine:'Tools_Crafting_Mining_Pickaxe',mine_t2:'Travel_Mining_Minecart',mine_t3:'Travel_Mining_Minecart_Full_Gold_Ore_Gemstones',mine_t4:'Weather_Atomic_Energy_Nuclear_Power_Plant',farm:'Map_Markers_Building_Windmill_Farms',camp:'Map_Markers_Building_Tent_Campsite',control:'Software_Clipboard_Todo_Tasks_Done_Checkmark',control_t2:'Map_Markers_Building_Stone_Wall_Gate_Door',control_t3:'Media_Surveillance_Security_Camera_1',control_t4:'Map_Markers_Scanner_Sweep_Radar_Detection',academy:'Tools_Crafting_Books_Library',papermill:'Tools_Crafting_Writing_Parchment_Scroll_Document_Quill_Pen',warehouse:'Tools_Crafting_Box_Crate_Shipping',tower:'Map_Markers_Building_Outpost_Tower_Lookout',tower_t2:'Map_Markers_Building_Tower',tower_t3:'Map_Markers_Building_Tower_Roof',tower_t4:'Map_Markers_Building_Lighthouse',workshop:'Software_Options_Settings_Cogwheel_Gear_Mechanics',armory:'Tools_Crafting_Smithing_Hammer'},
+UPG={hq_t2:'hq',hq_t3:'hq_t2',hq_t4:'hq_t3',control_t2:'control',control_t3:'control_t2',control_t4:'control_t3',lumber_t2:'lumber',lumber_t3:'lumber_t2',lumber_t4:'lumber_t3',mine_t2:'mine',mine_t3:'mine_t2',mine_t4:'mine_t3',tower_t2:'tower',tower_t3:'tower_t2',tower_t4:'tower_t3'},
+COSTS={hq:{wood:4,stone:4},camp:{wood:3},control:{wood:1,stone:2},control_t2:{wood:3,stone:4},control_t3:{wood:3,stone:3,metal:3,cedar:3},control_t4:{wood:3,stone:3,metal:3,cedar:3,gem:3,polymer:3},lumber:{},mine:{},demolish:{},farm:{wood:2},tower:{wood:2,stone:2},tower_t2:{stone:5,metal:2},lumber_t2:{wood:4,stone:2},mine_t2:{wood:2,stone:4},academy:{wood:4,stone:4,metal:2},warehouse:{wood:2,stone:2,metal:2,cedar:2},hq_t2:{wood:4,stone:4,metal:4,cedar:4},papermill:{wood:4,stone:2,metal:2,cedar:4},tower_t3:{stone:5,metal:5,gem:2},lumber_t3:{wood:4,stone:4,metal:4,cedar:2},mine_t3:{wood:4,stone:4,metal:2,cedar:4},hq_t3:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:4},workshop:{wood:4,stone:4,metal:4,cedar:4},tower_t4:{stone:5,metal:5,gem:5,uranium:2,chemical:2},lumber_t4:{wood:4,stone:4,metal:4,cedar:4,gem:2,polymer:4},mine_t4:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:2},armory:{wood:4,stone:4,food:4,metal:4,cedar:4,paper:4,gem:4,polymer:4,uranium:4,chemical:4},hq_t4:{wood:4,stone:4,metal:4,cedar:4,gem:4,polymer:4,uranium:4,chemical:4}},
+LIMITS={hq:1,camp:1,control:1,academy:1,workshop:1,armory:1,papermill:1,lumber:1,mine:1,farm:1,tower:4,warehouse:1},
 HP={tower:1,tower_t2:2,tower_t3:4,tower_t4:8,hq_t2:1,hq_t3:2,hq_t4:3},
 VISION={tower:1,tower_t2:2,tower_t3:3,tower_t4:4},
 RECIPES=[['wood',2,1,'Из дерева'],['cedar',1,1,'Из кедра'],['polymer',1,2,'Из полимера'],['chemical',1,3,'Из реактива']],
+CONTROL_RES={
+  control:['wood','stone'],
+  control_t2:['wood','stone','metal','cedar'],
+  control_t3:['wood','stone','metal','cedar','gem','polymer'],
+  control_t4:['wood','stone','metal','cedar','gem','polymer','uranium','chemical']
+},
 RES_GROUPS=[['wood','stone','food'],['metal','cedar','paper'],['gem','polymer'],['uranium','chemical']],
 TABS=[
-  ['build','I','t1',['lumber','mine','tower','farm','camp','hq']],
-  ['upgrade','II','t2',['lumber_t2','mine_t2','tower_t2','warehouse','academy','papermill','hq_t2']],
-  ['elite','III','t3',['tower_t3','lumber_t3','mine_t3','workshop','hq_t3']],
-  ['god','IV','t4',['tower_t4','lumber_t4','mine_t4','armory','hq_t4']]
+  ['build','I','t1',['lumber','mine','tower','farm','camp','control','hq']],
+  ['upgrade','II','t2',['lumber_t2','mine_t2','tower_t2','control_t2','warehouse','academy','papermill','hq_t2']],
+  ['elite','III','t3',['tower_t3','lumber_t3','mine_t3','control_t3','workshop','hq_t3']],
+  ['god','IV','t4',['tower_t4','lumber_t4','mine_t4','control_t4','armory','hq_t4']]
 ],
 PIECE_SLUGS={k:'Boardgames_Chess_Piece_King_Big',q:'Boardgames_Chess_Piece_Queen_Big',r:'Boardgames_Chess_Piece_Rook_Big',b:'Boardgames_Chess_Piece_Bishop_Big',n:'Boardgames_Chess_Piece_Knight_Big',p:'Boardgames_Chess_Piece_Pawn',ram:'Warfare_Medieval_Siege_Engine_Battering_Ram'},
 RES_ELS=[],ITEMS=[];
@@ -563,7 +621,7 @@ const PX_BTN_PAL={
   demolish:['#592b3d','#442031','#301726','#20111c']
 };
 
-let SPR_PX=16,RES={},AP_IC='',META={},bldMounted=false,tt=null,ttContent=null,bl=null,bldModal=null,mTitle=null,mBody=null,ttType=null,bldPend=null;
+let SPR_PX=16,RES={},AP_IC='',META={},bldMounted=false,tt=null,ttContent=null,bl=null,bldModal=null,bldCard=null,mTitle=null,mTier=null,mBody=null,ttType=null,bldPend=null;
 let dockResEl=null,dockBuildEl=null,dockTierIdx=1,dockResizeObs=null;
 let peer=null,conn=null,hostRetryTimer=null,joinRetryTimer=null,joinTimeoutTimer=null,netSeq=0,isJoining=false;
 
@@ -604,28 +662,31 @@ function buildMeta(){
     uranium:[gi('Weather_Radioactive_Nuclear_Explosion_Nuke_Atomic_Danger','#4ade80'),'Уран'],
     chemical:[gi('Alchemy_Potion_Vial_Bottle_Triangle_Full','#a3e635'),'Реактив']
   };
-  AP_IC=gi('Software_Power_Electricity_Battery_Thunder_Lightning_Bolt_Zap','#f5c542');
+  AP_IC=gi('Weather_Wildfire_Flame_Element_Hot_Burn','#f5c542');
   META={
     demolish:{n:'Снос',t:0,ap:1,d:'Сносит ваше выбранное здание на доске.'},
     hq:{n:'Командный пост',t:1,ap:1,d:'Главная база. Даёт 2 ОД за ход и открывает кнопку конца хода.'},
     lumber:{n:'Лесопилка',t:1,ap:1,d:`Добывает +1 ${RES.wood[0]} Дерево в начале вашего хода.`},
     mine:{n:'Каменоломня',t:1,ap:1,d:`Добывает +1 ${RES.stone[0]} Камень в начале вашего хода.`},
-    farm:{n:'Ферма',t:1,ap:2,d:`Добывает +1 ${RES.food[0]} Еду каждый ход. Нужна для найма пешек.`},
-    camp:{n:'Казарма пешек',t:1,ap:2,d:`Нажмите на здание, чтобы нанять пешку за 2 ${RES.food[0]} Еды.`},
+    farm:{n:'Ферма',t:1,ap:1,d:`Добывает +1 ${RES.food[0]} Еду каждый ход. Нужна для найма пешек.`},
+    camp:{n:'Казарма пешек',t:1,ap:1,d:`Позволяет нанять пешку за 2 ${RES.food[0]} Еды.`},
+    control:{n:'Отдел контроля',t:1,ap:1,d:`Позволяет за 1 ОД получить ${RES.wood[0]} Дерево или ${RES.stone[0]} Камень.`},
     tower:{n:'Вышка',t:1,ap:1,d:'Наблюдательная вышка (1 HP). Открывает обзор в квадрате радиусом 1 клетка.'},
     hq_t2:{n:'Штаб',t:2,ap:2,d:'Увеличивает запас до 3 ОД за ход и даёт 1 броню с регенерацией.'},
-    academy:{n:'Школа фигур',t:2,ap:2,d:`Переобучает любую фигуру из запаса в Коня, Слона или Ладью за 4 ${RES.paper[0]} Бумаги. Фигуры заходят своим ходом или из казармы позади.`},
+    control_t2:{n:'Улучшенный пункт контроля',t:2,ap:2,d:`Позволяет за 1 ОД получить ${RES.wood[0]}, ${RES.stone[0]}, ${RES.metal[0]} Металл или ${RES.cedar[0]} Кедр.`},    academy:{n:'Школа фигур',t:2,ap:2,d:`Переобучает любую фигуру из запаса в Коня, Слона или Ладью за 4 ${RES.paper[0]} Бумаги. Фигуры заходят своим ходом или из казармы позади.`},
     lumber_t2:{n:'Лесозаготовка',t:2,ap:2,d:`Добывает +2 ${RES.wood[0]} Дерева и +1 ${RES.cedar[0]} Кедр каждый ход.`},
     mine_t2:{n:'Рудник',t:2,ap:2,d:`Добывает +2 ${RES.stone[0]} Камня и +1 ${RES.metal[0]} Металл каждый ход.`},
     papermill:{n:'Бумажная мастерская',t:2,ap:2,d:`Переработка древесины в ${RES.paper[0]} Бумагу (без траты ОД): 2 ${RES.wood[0]}➔1, 1 ${RES.cedar[0]}➔1, 1 ${RES.polymer[0]}➔2, 1 ${RES.chemical[0]}➔3.`},
     tower_t2:{n:'Укреплённая вышка',t:2,ap:2,d:'Укреплённая вышка (2 HP). Открывает обзор в квадрате радиусом 2 клетки.'},
     warehouse:{n:'Склад',t:2,ap:2,d:'Увеличивает максимальный запас всех ресурсов на +5 (до 10).'},
     hq_t3:{n:'Цитадель',t:3,ap:2,d:'Увеличивает запас до 4 ОД за ход и даёт 2 брони с регенерацией.'},
-    workshop:{n:'Инженерный цех',t:3,ap:2,d:`Нажмите на здание, чтобы собрать Таран ${gi(PIECE_SLUGS.ram,'#f5c542')} (2 урона, 1 броня, блокирует реген).`},
+    control_t3:{n:'Пункт досмотра',t:3,ap:2,d:`Позволяет за 1 ОД получить ${RES.wood[0]}, ${RES.stone[0]}, ${RES.metal[0]}, ${RES.cedar[0]}, ${RES.gem[0]} Алмаз или ${RES.polymer[0]} Полимер.`},
+    workshop:{n:'Инженерный цех',t:3,ap:2,d:`Позволяет собрать Таран ${gi(PIECE_SLUGS.ram,'#f5c542')} (2 урона, 1 броня, блокирует реген).`},
     lumber_t3:{n:'Химлаборатория',t:3,ap:2,d:`Добывает +3 ${RES.wood[0]}, +2 ${RES.cedar[0]} и +1 ${RES.polymer[0]} Полимер каждый ход.`},
     mine_t3:{n:'Алмазный бур',t:3,ap:2,d:`Добывает +3 ${RES.stone[0]}, +2 ${RES.metal[0]} и +1 ${RES.gem[0]} Алмаз каждый ход.`},
     tower_t3:{n:'Дозорная башня',t:3,ap:2,d:'Дозорная башня (4 HP), восстанавливает +1 HP каждый ход. Обзор в квадрате радиусом 3 клетки.'},
     hq_t4:{n:'Орбитальный центр',t:4,ap:2,d:'Финальный штаб: 5 ОД за ход и 3 брони с регенерацией.'},
+    control_t4:{n:'Пункт обыска',t:4,ap:2,d:`Позволяет за 1 ОД получить ${RES.wood[0]}, ${RES.stone[0]}, ${RES.metal[0]}, ${RES.cedar[0]}, ${RES.gem[0]}, ${RES.polymer[0]}, ${RES.uranium[0]} Уран или ${RES.chemical[0]} Реактив.`},
     lumber_t4:{n:'Биосинтезатор',t:4,ap:2,d:`Добывает +4 ${RES.wood[0]}, +3 ${RES.cedar[0]}, +2 ${RES.polymer[0]} и +1 ${RES.chemical[0]} Реактив.`},
     mine_t4:{n:'Урановый рудник',t:4,ap:2,d:`Добывает +4 ${RES.stone[0]}, +3 ${RES.metal[0]}, +2 ${RES.gem[0]} и +1 ${RES.uranium[0]} Уран.`},
     tower_t4:{n:'Укреплённая дозорная башня',t:4,ap:2,d:'Укреплённая дозорная башня (8 HP), восстанавливает +2 HP каждый ход. Обзор в квадрате радиусом 4 клетки.'},
@@ -672,11 +733,6 @@ function applyRegen(col){
     else if(p.type==='tower_t4'&&p.hp<8)p.hp=Math.min(8,p.hp+2);
     else if(p.type.startsWith('hq_t')&&p.armor<HP[p.type]){p.armor++;syncRoyalArmor(col,p.armor)}
   });
-}
-function canAffordCost(cost){
-  if(S.isAdminMode)return true;
-  for(const[k,v]of Object.entries(cost||{}))if((S.myResources[k]||0)<v)return false;
-  return true;
 }
 function checkRes(cost){
   if(S.isAdminMode)return true;
@@ -730,29 +786,45 @@ mStats=arr=>`<div class="modal-res-header">${arr.map(r=>`<div class="m-res-item"
 resBadge=(k,n)=>`<div class="res-badge ${(S.myResources[k]||0)<n?'miss':''}">${RES[k][0]} ${n}</div>`,
 apBadge=n=>`<div class="res-badge ${S.actionsLeft<n?'miss':''}">${AP_IC} ${n}</div>`;
 
+function paintBldModal(){
+  if(!bldModal||bldModal.classList.contains('hidden')||!bldCard)return;
+  const tier=bldCard.dataset.tier||'1';
+  paintSoftPanel(bldCard,'t'+tier);
+  const itemPal=PX_BTN_PAL['t'+tier+'_item']||PX_BTN_PAL.t1_item;
+  bldCard.querySelectorAll('.promo-btn .px-grad-bg').forEach(cv=>paintPixelGrad(cv,itemPal,UI_PX));
+  paintPixelGrad(bldCard.querySelector('.btn-cancel .px-grad-bg'),PX_BTN_PAL.tab_idle,UI_PX);
+}
 function openBldModal(type,r,c){
-  const col=myCol(),ap={i:AP_IC,v:S.actionsLeft};
+  const col=myCol(),ap={i:AP_IC,v:S.actionsLeft},tier=META[type]?.t||1,roman=['','I','II','III','IV'][tier]||'';
+  const btnBg='<canvas class="px-grad-bg" aria-hidden="true"></canvas>';
   S.selectedPiece=null;bldPend={target:{r,c},type};
+  if(bldCard)bldCard.dataset.tier=String(tier);
+  if(mTier){mTier.className='tt-tier t'+tier;mTier.textContent='Тир '+roman}
   if(type==='camp'){
-    const sr=r+(S.myColor==='w'?-1:1),dest=sr>=0&&sr<S.rows?S.board[sr][c]:null,toS=dest&&dest.color===S.myColor&&STORE_BLD.has(dest.type);
-    mTitle.style.color='var(--t1)';mTitle.innerHTML=bldIcon('camp',col)+' КАЗАРМА ПЕШЕК';
-    mBody.innerHTML=mStats([ap,{k:'food',i:RES.food[0]}])+`<div class="promo-btn" data-act="camp"><div class="btn-left"><span class="btn-icon">${pieceIcon('p',col)}</span><div class="btn-info"><span class="btn-title">Нанять пешку</span><span class="btn-sub">${toS?(dest.type==='academy'?'Сразу в запас академии':'Сразу в запас мастерской'):'Спавн перед казармой'}</span></div></div><div class="btn-right">${apBadge(1)}${resBadge('food',2)}</div></div>`;
+    mTitle.innerHTML=bldIcon('camp',col)+' КАЗАРМА ПЕШЕК';
+    mBody.innerHTML=mStats([ap,{k:'food',i:RES.food[0]}])+`<div class="promo-btn" data-act="camp">${btnBg}<div class="btn-left"><span class="btn-icon">${pieceIcon('p',col)}</span><div class="btn-info"><span class="btn-title">Нанять пешку</span></div></div><div class="btn-right">${apBadge(1)}${resBadge('food',2)}</div></div>`;
   }else if(type==='workshop'){
-    mTitle.style.color='var(--t3)';mTitle.innerHTML=bldIcon('workshop',col)+' ИНЖЕНЕРНЫЙ ЦЕХ';
-    mBody.innerHTML=mStats([ap,{k:'wood',i:RES.wood[0]},{k:'cedar',i:RES.cedar[0]},{k:'metal',i:RES.metal[0]}])+`<div class="promo-btn" data-act="workshop"><div class="btn-left"><span class="btn-icon">${pieceIcon('ram',col)}</span><div class="btn-info"><span class="btn-title">Собрать Таран</span><span class="btn-sub">2 урона, 1 броня, блок регена</span></div></div><div class="btn-right">${apBadge(1)}${resBadge('wood',4)}${resBadge('cedar',4)}${resBadge('metal',2)}</div></div>`;
+    mTitle.innerHTML=bldIcon('workshop',col)+' ИНЖЕНЕРНЫЙ ЦЕХ';
+    mBody.innerHTML=mStats([ap,{k:'wood',i:RES.wood[0]},{k:'cedar',i:RES.cedar[0]},{k:'metal',i:RES.metal[0]}])+`<div class="promo-btn" data-act="workshop">${btnBg}<div class="btn-left"><span class="btn-icon">${pieceIcon('ram',col)}</span><div class="btn-info"><span class="btn-title">Собрать Таран</span></div></div><div class="btn-right">${apBadge(1)}${resBadge('wood',4)}${resBadge('cedar',4)}${resBadge('metal',2)}</div></div>`;
   }else if(type==='academy'){
     const u=S.board[r][c]?.units||0,pi=pieceIcon('p',col),ub=`<div class="res-badge ${u<1?'miss':''}">${pi} 1</div>`,us=[['n','Конь'],['b','Слон'],['r','Ладья']];
-    mTitle.style.color='var(--t2)';mTitle.innerHTML=bldIcon('academy',col)+' ШКОЛА ФИГУР';
-    mBody.innerHTML=mStats([ap,{k:'paper',i:RES.paper[0]},{i:pi,v:u,p:1}])+us.map(([t,n])=>`<div class="promo-btn" data-act="academy" data-arg="${t}"><div class="btn-left"><span class="btn-icon">${pieceIcon(t,col)}</span><div class="btn-info"><span class="btn-title">${n}</span><span class="btn-sub">Переобучение из запаса</span></div></div><div class="btn-right">${apBadge(1)}${ub}${resBadge('paper',4)}</div></div>`).join('');
+    mTitle.innerHTML=bldIcon('academy',col)+' ШКОЛА ФИГУР';
+    mBody.innerHTML=mStats([ap,{k:'paper',i:RES.paper[0]},{i:pi,v:u,p:1}])+us.map(([t,n])=>`<div class="promo-btn" data-act="academy" data-arg="${t}">${btnBg}<div class="btn-left"><span class="btn-icon">${pieceIcon(t,col)}</span><div class="btn-info"><span class="btn-title">${n}</span></div></div><div class="btn-right">${apBadge(1)}${ub}${resBadge('paper',4)}</div></div>`).join('');
   }else if(type==='armory'){
     const u=S.board[r][c]?.units||0,pi=pieceIcon('p',col),ub=`<div class="res-badge ${u<1?'miss':''}">${pi} 1</div>`;
-    mTitle.style.color='var(--t4)';mTitle.innerHTML=bldIcon('armory',col)+' МАСТЕРСКАЯ СИЛОВОЙ БРОНИ';
-    mBody.innerHTML=mStats([ap,{k:'uranium',i:RES.uranium[0]},{k:'chemical',i:RES.chemical[0]},{i:pi,v:u,p:1}])+`<div class="promo-btn" data-act="armory"><div class="btn-left"><span class="btn-icon">${pieceIcon('q',col)}</span><div class="btn-info"><span class="btn-title">Ферзь</span><span class="btn-sub">Улучшение фигуры из запаса</span></div></div><div class="btn-right">${apBadge(2)}${ub}${resBadge('uranium',2)}${resBadge('chemical',2)}</div></div>`;
+    mTitle.innerHTML=bldIcon('armory',col)+' МАСТЕРСКАЯ СИЛОВОЙ БРОНИ';
+    mBody.innerHTML=mStats([ap,{k:'uranium',i:RES.uranium[0]},{k:'chemical',i:RES.chemical[0]},{i:pi,v:u,p:1}])+`<div class="promo-btn" data-act="armory">${btnBg}<div class="btn-left"><span class="btn-icon">${pieceIcon('q',col)}</span><div class="btn-info"><span class="btn-title">Ферзь</span></div></div><div class="btn-right">${apBadge(2)}${ub}${resBadge('uranium',2)}${resBadge('chemical',2)}</div></div>`;
   }else if(type==='papermill'){
-    mTitle.style.color='var(--t2)';mTitle.innerHTML=bldIcon('papermill',col)+' БУМАЖНАЯ МАСТЕРСКАЯ';
-    mBody.innerHTML=mStats([{k:'wood',i:RES.wood[0]},{k:'cedar',i:RES.cedar[0]},{k:'polymer',i:RES.polymer[0]},{k:'chemical',i:RES.chemical[0]},{k:'paper',i:RES.paper[0],p:1}])+RECIPES.map(([k,iv,ov,lb],i)=>`<div class="promo-btn" data-act="paper" data-arg="${i}"><div class="btn-left"><div class="btn-info"><span class="btn-title">${lb}</span><span class="btn-sub">Мгновенно, без траты ОД</span></div></div><div class="btn-right">${resBadge(k,iv)}<span class="res-arrow">➔</span><div class="res-badge">${RES.paper[0]} ${ov}</div></div></div>`).join('');
+    mTitle.innerHTML=bldIcon('papermill',col)+' БУМАЖНАЯ МАСТЕРСКАЯ';
+    mBody.innerHTML=mStats([{k:'wood',i:RES.wood[0]},{k:'cedar',i:RES.cedar[0]},{k:'polymer',i:RES.polymer[0]},{k:'chemical',i:RES.chemical[0]},{k:'paper',i:RES.paper[0],p:1}])+RECIPES.map(([k,iv,ov,lb],i)=>`<div class="promo-btn" data-act="paper" data-arg="${i}">${btnBg}<div class="btn-left"><div class="btn-info"><span class="btn-title">${lb}</span></div></div><div class="btn-right">${resBadge(k,iv)}<span class="res-arrow">➔</span><div class="res-badge">${RES.paper[0]} ${ov}</div></div></div>`).join('');
+  }else if(CONTROL_RES[type]){
+    const list=CONTROL_RES[type];
+    mTitle.innerHTML=bldIcon(type,col)+' '+META[type].n.toUpperCase();
+    mBody.innerHTML=mStats([ap,...list.map(k=>({k,i:RES[k][0]}))])+list.map(k=>`<div class="promo-btn" data-act="control" data-arg="${k}">${btnBg}<div class="btn-left"><span class="btn-icon">${RES[k][0]}</span><div class="btn-info"><span class="btn-title">${RES[k][1]}</span></div></div><div class="btn-right">${apBadge(1)}<span class="res-arrow">➔</span><div class="res-badge">${RES[k][0]} 1</div></div></div>`).join('');
   }
   bldModal.classList.remove('hidden');
+  paintBldModal();
+  requestAnimationFrame(paintBldModal);
 }
 function spawnUnit(type,cost,armor=0,needU=false,ap=1){
   if(S.playerColor!==S.myColor)return showToast('Сейчас ход противника');
@@ -778,6 +850,19 @@ function processPaper(idx){
   if(!S.isAdminMode)S.myResources[ik]-=iv;
   S.myResources.paper=Math.min(max,(S.myResources.paper||0)+ov);
   sendBackup();updateUI();render();openBldModal('papermill',target.r,target.c);showToast('Произведено');
+}
+function claimControlRes(k){
+  const allowed=CONTROL_RES[bldPend?.type];
+  if(!allowed||!allowed.includes(k))return;
+  if(S.playerColor!==S.myColor)return showToast('Сейчас ход противника');
+  if(!S.isAdminMode&&S.actionsLeft<1)return showToast('Нужно 1 ОД');
+  const max=getMaxRes();
+  if((S.myResources[k]||0)>=max)return showToast('Достигнут лимит ресурса');
+  const{target}=bldPend;
+  S.myResources[k]=Math.min(max,(S.myResources[k]||0)+1);
+  closeBldModal();
+  showToast(`Получено: +1 ${RES[k][1]}`,'ok');
+  finishAction(1,{from:null,to:target});
 }
 
 /* Рисование мягкой пиксельной подложки с Bayer-дизерингом и единым размером пикселя UI_PX */
@@ -874,18 +959,157 @@ function layoutDockPanels(){
   paintDockButtons();
 }
 
-/* === ВЕРХНЯЯ ПЛАШКА ХОДА: ТАЙМЕР (СЕК + 2 ЗНАКА МС) И 5-СЕКУНДНАЯ ПИКСЕЛЬНАЯ ВОЛНА === */
 const TURN_HUD={
   bar:null,cv:null,statusWrap:null,statusEl:null,apEl:null,timerEl:null,secEl:null,msEl:null,
-  mode:'wait',wasMyTurn:false,startTs:0,lastBucket:0,waves:[],raf:null,obs:null,pingTm:0,hitTm:0
+  mode:'wait',wasMyTurn:false,startTs:0,lastBucket:0,waves:[],raf:null,obs:null,pingTm:0,hitTm:0,
+  lastFlameDraw:0,apTotal:0,apLit:0,apSnuff:[]
 };
+
+const AP_FLAME_PAL={
+  '.':null,
+  'b':'#251e33', /* тёмный край чаши */
+  'c':'#3d3452', /* основание чаши и фитиль */
+  'd':'#5e527a', /* блик на чаше */
+  '1':'#1e6b5c', /* глубокий изумрудный край пламени */
+  '2':'#34a87e', /* нефритовый язык огня */
+  '3':'#6ee0a8', /* яркий мятный свет */
+  '4':'#c9f7c8', /* светящаяся сердцевина */
+  '5':'#fffbe0', /* бело-золотое ядро и искра */
+  'e':'#2f5954', /* догорающий уголёк */
+  'f':'#5a9984', /* последняя искра */
+  's':'#544b6b', /* плотный дымок */
+  't':'#7a6f96', /* средний дымок */
+  'u':'#a69bc2'  /* верхний лёгкий дымок */
+};
+const AP_FLAME_ON=[
+  [
+    '....5....',
+    '...23....',
+    '...132...',
+    '..1242...',
+    '..23531..',
+    '..24542..',
+    '..23532..',
+    '...242...',
+    '...131...',
+    '..bd3db..',
+    '...bbb...'
+  ],
+  [
+    '.....4...',
+    '....32...',
+    '...231...',
+    '...2421..',
+    '..13532..',
+    '..24542..',
+    '..23532..',
+    '...242...',
+    '...131...',
+    '..bd3db..',
+    '...bbb...'
+  ],
+  [
+    '...5.....',
+    '....2....',
+    '...241...',
+    '..1342...',
+    '..24531..',
+    '..24542..',
+    '..13432..',
+    '...242...',
+    '...131...',
+    '..bd3db..',
+    '...bbb...'
+  ],
+  [
+    '.........',
+    '....4....',
+    '...131...',
+    '..12421..',
+    '..24542..',
+    '..24542..',
+    '..13531..',
+    '...242...',
+    '...131...',
+    '..bd3db..',
+    '...bbb...'
+  ]
+];
+const AP_FLAME_SNUFF=[
+  [
+    '.........',
+    '.........',
+    '....u....',
+    '...t.....',
+    '....s....',
+    '...121...',
+    '..12321..',
+    '...e2e...',
+    '...efe...',
+    '..bdedb..',
+    '...bbb...'
+  ],
+  [
+    '.........',
+    '.....u...',
+    '....t....',
+    '...ts....',
+    '....s....',
+    '.........',
+    '....e....',
+    '...efe...',
+    '...eee...',
+    '..bdedb..',
+    '...bbb...'
+  ],
+  [
+    '....u....',
+    '...t.....',
+    '....s....',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '....s....',
+    '...cec...',
+    '..bcdcb..',
+    '...bbb...'
+  ],
+  [
+    '...u.....',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '....c....',
+    '..bcdcb..',
+    '...bbb...'
+  ]
+];
+const AP_FLAME_OFF=[
+  '.........',
+  '.........',
+  '.........',
+  '.........',
+  '.........',
+  '.........',
+  '.........',
+  '....c....',
+  '...bcb...',
+  '..bcdcb..',
+  '...bbb...'
+];
+const AP_SNUFF_STEP=130,AP_SNUFF_DUR=AP_FLAME_SNUFF.length*AP_SNUFF_STEP;
 
 function initTurnHud(){
   TURN_HUD.bar=$('turn-bar');
   TURN_HUD.cv=$('turn-bar-bg');
   TURN_HUD.statusWrap=$('turn-status-wrap');
   TURN_HUD.statusEl=$('status');
-  TURN_HUD.apEl=$('turn-ap');
+  TURN_HUD.apEl=$('turn-ap-flames');
   TURN_HUD.timerEl=$('turn-timer');
   TURN_HUD.secEl=$('turn-timer-sec');
   TURN_HUD.msEl=$('turn-timer-ms');
@@ -1002,6 +1226,7 @@ function startTurnHudLoop(){
   if(TURN_HUD.raf)return;
   const step=now=>{
     const running=Boolean(S.gameStarted&&!S.gameOver&&S.myColor&&S.playerColor===S.myColor);
+    const hasSnuff=TURN_HUD.apSnuff.some(t=>t>0&&now-t<AP_SNUFF_DUR);
     if(running){
       const elapsed=Math.max(0,now-TURN_HUD.startTs);
       setTurnTimerDisplay(elapsed);
@@ -1011,12 +1236,17 @@ function startTurnHudLoop(){
         spawnTurnWave(now);
       }
     }
+    if((running||hasSnuff)&&(!TURN_HUD.lastFlameDraw||now-TURN_HUD.lastFlameDraw>=115)){
+      TURN_HUD.lastFlameDraw=now;
+      drawTurnApFlames(now);
+    }
     const hadWaves=TURN_HUD.waves.length>0;
     if(hadWaves)paintTurnBar(now);
-    if(running||TURN_HUD.waves.length>0){
+    if(running||TURN_HUD.waves.length>0||hasSnuff){
       TURN_HUD.raf=requestAnimationFrame(step);
     }else{
       TURN_HUD.raf=null;
+      drawTurnApFlames(now);
       paintTurnBar(now);
     }
   };
@@ -1027,15 +1257,51 @@ function resetTurnHud(){
   stopTurnHudLoop();
   clearTimeout(TURN_HUD.pingTm);clearTimeout(TURN_HUD.hitTm);
   TURN_HUD.wasMyTurn=false;TURN_HUD.startTs=0;TURN_HUD.lastBucket=0;TURN_HUD.waves.length=0;
+  TURN_HUD.lastFlameDraw=0;TURN_HUD.apTotal=0;TURN_HUD.apLit=0;TURN_HUD.apSnuff.length=0;
   TURN_HUD.timerEl?.classList.remove('wave-ping');
   TURN_HUD.statusWrap?.classList.remove('wave-hit');
   setTurnTimerDisplay(0);
 }
-
+function drawTurnApFlames(now=performance.now()){
+  const wrap=TURN_HUD.apEl;if(!wrap||wrap.classList.contains('hidden'))return;
+  const baseIdx=Math.floor(now/120);
+  const cvs=wrap.children;
+  for(let i=0;i<cvs.length;i++){
+    const cv=cvs[i],ctx=cv.getContext('2d');if(!ctx)continue;
+    let grid,state='out';
+    if(i<TURN_HUD.apLit){
+      grid=AP_FLAME_ON[(baseIdx+i)%AP_FLAME_ON.length];
+      state='lit';
+    }else{
+      const snuffAt=TURN_HUD.apSnuff[i]||0;
+      const dt=snuffAt?now-snuffAt:AP_SNUFF_DUR;
+      if(snuffAt&&dt<AP_SNUFF_DUR){
+        const frameIdx=Math.min(AP_FLAME_SNUFF.length-1,Math.floor(dt/AP_SNUFF_STEP));
+        grid=AP_FLAME_SNUFF[frameIdx];
+        state='snuff';
+      }else{
+        if(snuffAt)TURN_HUD.apSnuff[i]=0;
+        grid=AP_FLAME_OFF;
+        state='out';
+      }
+    }
+    cv.classList.toggle('is-lit',state==='lit');
+    cv.classList.toggle('is-snuff',state==='snuff');
+    cv.classList.toggle('is-out',state==='out');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let y=0;y<grid.length;y++){
+      const row=grid[y];
+      for(let x=0;x<row.length;x++){
+        const col=AP_FLAME_PAL[row[x]];
+        if(col){ctx.fillStyle=col;ctx.fillRect(x,y,1,1)}
+      }
+    }
+  }
+}
 function syncTurnHud(){
   if(!TURN_HUD.bar)initTurnHud();
   if(!TURN_HUD.bar)return;
-  const alive=hasHQ(S.myColor);
+  const now=performance.now();
   const isMyTurn=Boolean(S.gameStarted&&!S.gameOver&&S.myColor&&S.playerColor===S.myColor);
   let mode='wait',label=S.currentRoom?'КОМНАТА: '+S.currentRoom:'ОЖИДАНИЕ';
   if(S.gameStarted){
@@ -1053,13 +1319,34 @@ function syncTurnHud(){
   TURN_HUD.bar.dataset.turn=mode;
   if(TURN_HUD.statusEl)TURN_HUD.statusEl.textContent=label;
   if(TURN_HUD.apEl){
-    const showAp=isMyTurn&&(alive||S.isAdminMode);
+    const showAp=Boolean(S.gameStarted&&S.myColor);
     TURN_HUD.apEl.classList.toggle('hidden',!showAp);
-    if(showAp)TURN_HUD.apEl.innerHTML=`${AP_IC} ${S.isAdminMode?'∞':S.actionsLeft} ОД`;
+    if(showAp){
+      const lit=isMyTurn?Math.max(0,S.actionsLeft):0;
+      const total=Math.max(1,getTurnAP(S.myColor),lit);
+      const prevLit=TURN_HUD.apLit,prevTotal=TURN_HUD.apTotal;
+      if(TURN_HUD.apEl.children.length!==total){
+        TURN_HUD.apEl.innerHTML='<canvas class="ap-flame-cv" width="9" height="11"></canvas>'.repeat(total);
+      }
+      while(TURN_HUD.apSnuff.length<total)TURN_HUD.apSnuff.push(0);
+      if(TURN_HUD.apSnuff.length>total)TURN_HUD.apSnuff.length=total;
+      for(let i=0;i<total;i++){
+        if(i<lit)TURN_HUD.apSnuff[i]=0;
+        else if(i<prevLit&&i<prevTotal&&!TURN_HUD.apSnuff[i])TURN_HUD.apSnuff[i]=now;
+      }
+      TURN_HUD.apTotal=total;
+      TURN_HUD.apLit=lit;
+      drawTurnApFlames(now);
+    }else{
+      TURN_HUD.apTotal=0;
+      TURN_HUD.apLit=0;
+      TURN_HUD.apSnuff.length=0;
+    }
   }
+  const hasSnuff=TURN_HUD.apSnuff.some(t=>t>0&&now-t<AP_SNUFF_DUR);
   if(isMyTurn&&!TURN_HUD.wasMyTurn){
     TURN_HUD.wasMyTurn=true;
-    TURN_HUD.startTs=performance.now();
+    TURN_HUD.startTs=now;
     TURN_HUD.lastBucket=0;
     TURN_HUD.waves.length=0;
     TURN_HUD.timerEl?.classList.remove('is-idle');
@@ -1074,9 +1361,10 @@ function syncTurnHud(){
       setTurnTimerDisplay(0);
     }
     TURN_HUD.timerEl?.classList.add('is-idle');
-    if(!TURN_HUD.waves.length)stopTurnHudLoop();
+    if(hasSnuff)startTurnHudLoop();
+    else if(!TURN_HUD.waves.length)stopTurnHudLoop();
   }
-  if(modeChanged||!TURN_HUD.waves.length)paintTurnBar(performance.now());
+  if(modeChanged||!TURN_HUD.waves.length)paintTurnBar(now);
 }
 
 /* === ПЛАШКА КОДА КОМНАТЫ: МЯГКАЯ ПОДЛОЖКА И МАЛЕНЬКИЙ ПИКСЕЛЬНЫЙ ОГОНЁК (7x9, 2px/пиксель) === */
@@ -1350,17 +1638,11 @@ function renderResources(){
 }
 function updateBuildUI(){
   for(let i=0;i<ITEMS.length;i++){
-    const it=ITEMS[i],t=it.dataset.type;if(!t)continue;
-    const ap=META[t]?.ap||1;
-    if(t==='demolish'){
-      it.classList.toggle('is-dim',!S.isAdminMode&&S.actionsLeft<ap);
-      continue;
-    }
+    const it=ITEMS[i],t=it.dataset.type;if(!t||t==='demolish')continue;
     const base=getBase(t),lim=LIMITS[base]||99,atLim=countBld(base,false)>=lim;
     let cnt=it._cnt;if(!cnt){cnt=document.createElement('div');cnt.className='build-count';it.appendChild(cnt);it._cnt=cnt}
     cnt.textContent=`${countBld(t,true)}/${lim}`;
     it.classList.toggle('at-limit',atLim);
-    it.classList.toggle('is-dim',atLim||(!S.isAdminMode&&(S.actionsLeft<ap||!canAffordCost(COSTS[t]))));
   }
   refreshTooltip();
 }
@@ -1371,8 +1653,7 @@ function mountBuildUI(){
   ttContent=tt.querySelector('.tt-content');
 
   bldModal=document.createElement('div');bldModal.id='bld-modal';bldModal.className='modal-overlay hidden';
-  bldModal.innerHTML='<div class="modal-content px-panel"><div class="modal-head"><h2 id="bld-modal-title"></h2></div><div id="bld-modal-body" class="promo-options"></div><button class="btn-cancel" type="button">Закрыть</button></div>';
-
+  bldModal.innerHTML='<div class="modal-content soft-panel" id="bld-modal-card" data-tier="1"><canvas class="soft-panel-bg" aria-hidden="true"></canvas><div class="modal-head"><h2 id="bld-modal-title"></h2><span id="bld-modal-tier" class="tt-tier t1"></span></div><div id="bld-modal-body" class="promo-options"></div><button class="btn-cancel" type="button"><canvas class="px-grad-bg" aria-hidden="true"></canvas><span class="btn-cancel-lbl">Закрыть</span></button></div>';
   const dock=document.createElement('div');dock.id='build-dock';
 
   /* Независимые колонки ресурсов без общей плашки и без кнопок */
@@ -1381,7 +1662,7 @@ function mountBuildUI(){
     const tier=i+1;
     return `<div class="res-col soft-panel" data-tier="${tier}">`
       +`<canvas class="soft-panel-bg" aria-hidden="true"></canvas>`
-      +`<div class="res-col-list">${g.map(k=>`<div class="res-item is-zero" title="${RES[k][1]}"><span class="res-ic">${RES[k][0]}</span><span class="res-nums"><span class="res-val" id="res-${k}-val">0</span><span class="res-max" id="res-${k}-max">/5</span></span></div>`).join('')}</div>`
+      +`<div class="res-col-list">${g.map(k=>`<div class="res-item is-zero"><span class="res-ic">${RES[k][0]}</span><span class="res-nums"><span class="res-val" id="res-${k}-val">0</span><span class="res-max" id="res-${k}-max">/5</span></span></div>`).join('')}</div>`
       +`</div>`;
   }).join('')}</div>`;
 
@@ -1401,7 +1682,9 @@ function mountBuildUI(){
     const el=$('res-'+k+'-val'),maxEl=$('res-'+k+'-max');
     if(el)RES_ELS.push({k,el,maxEl,item:el.closest('.res-item')});
   }
+  bldCard=bldModal.querySelector('#bld-modal-card');
   mTitle=bldModal.querySelector('#bld-modal-title');
+  mTier=bldModal.querySelector('#bld-modal-tier');
   mBody=bldModal.querySelector('#bld-modal-body');
   bl=mc.querySelector('#build-list');
   const dragZone=mc.querySelector('.build-body');
@@ -1416,6 +1699,7 @@ function mountBuildUI(){
     else if(a==='academy')spawnUnit(arg,{paper:4},0,true,1);
     else if(a==='armory')spawnUnit('q',{uranium:2,chemical:2},0,true,2);
     else if(a==='paper')processPaper(+arg);
+    else if(a==='control')claimControlRes(arg);
   });
 
   mc.querySelector('.menu-tabs').addEventListener('click',e=>{const tb=e.target.closest('.tab-btn');if(tb)switchTab(tb.dataset.tab)});
@@ -1633,7 +1917,7 @@ function updateRoomBadge(state='ok'){
   b.dataset.state=state;
   b.classList.add('visible');
   $('room-badge-code-text').textContent=S.currentRoom;
-  $('room-badge-text').textContent=state==='off'?'РЕКОННЕКТ':state==='wait'?'ОЖИДАНИЕ':'КОМНАТА';
+  $('room-badge-text').textContent=state==='wait'?'ОЖИДАНИЕ':'КОМНАТА';
   drawRoomFlame(performance.now());
   startRoomFlameLoop();
   requestAnimationFrame(()=>paintRoomBadge());
@@ -1969,7 +2253,7 @@ function recalcBoard(){
   root.setProperty('--sq-size',m.sq+'px');
   root.setProperty('--spr-size',m.spr+'px');
   const w=$('board-wrapper');w.style.paddingTop=m.top+'px';w.style.paddingBottom=m.bot+'px';
-  rebuildFog();window.DisinfoSystem?.onResize();if(T_ST.on)layoutToast();layoutDockPanels();paintTurnBar(performance.now());paintRoomBadge();if(ttType)paintTooltipBg(ttType);
+  rebuildFog();window.DisinfoSystem?.onResize();if(T_ST.on)layoutToast();layoutDockPanels();paintTurnBar(performance.now());paintRoomBadge();if(ttType)paintTooltipBg(ttType);paintBldModal();
 }
 function render(){
   const bEl=$('board');if(!bEl)return;
@@ -2012,7 +2296,7 @@ function render(){
 function updateUI(){
   const alive=hasHQ(S.myColor);
   document.body.classList.toggle('admin-mode',S.isAdminMode);
-  $('btn-pass-turn').style.display=(S.gameStarted&&S.playerColor===S.myColor&&!S.gameOver&&(alive||S.isAdminMode))?'inline-block':'none';
+  $('btn-pass-turn').style.display=(S.gameStarted&&S.playerColor===S.myColor&&!S.gameOver&&alive)?'inline-block':'none';
   syncTurnHud();
   updateBuildUI();window.DisinfoSystem?.render();window.ApocalypseSystem?.updateUI();
 }
@@ -2213,14 +2497,12 @@ function onPiecePointerDown(e,fr,fc){
 }
 
 const ADMIN_HASH='313977:681652',ADMIN_LS_KEY='chess_admin_key';
-function adminHash(s){let h1=17,h2=29;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=(h1*31+c)%1000003;h2=(h2*37+c)%1000003}return h1+':'+h2}
-function initAdminAccess(){
+function adminHash(s){let h1=17,h2=29;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=(h1*31+c)%1000003;h2=(h2*37+c)%1000033}return h1+':'+h2}function initAdminAccess(){
   try{const saved=localStorage.getItem(ADMIN_LS_KEY)||'';S.hasAdminAccess=Boolean(saved&&adminHash(saved)===ADMIN_HASH);if(!S.hasAdminAccess)S.isAdminMode=false}
   catch(_){S.hasAdminAccess=false;S.isAdminMode=false}
   updateUI();
 }
-function toggleAdminMode(){if(!S.hasAdminAccess)return;S.isAdminMode=!S.isAdminMode;showToast(S.isAdminMode?'Админ-режим включён':'Админ-режим выключен');updateUI();render()}
-
+  function toggleAdminMode(){if(!S.hasAdminAccess||!S.gameStarted)return;S.isAdminMode=!S.isAdminMode;showToast(S.isAdminMode?'Админ-режим включён':'Админ-режим выключен');updateUI();render()}
 $('board').onpointerdown=e=>{
   const sq=e.target.closest('.square');if(!sq)return;
   const r=+sq.dataset.r,c=+sq.dataset.c;
@@ -2239,11 +2521,10 @@ function hydrateStatic(){
 }
 
 addEventListener('resize',recalcBoard);
-addEventListener('storage',e=>{if(!e.key||e.key===ADMIN_LS_KEY){initAdminAccess();render()}});
-addEventListener('pagehide',()=>{try{conn?.close();peer?.destroy()}catch(_){}});
+addEventListener('storage',e=>{if(!e.key||e.key===ADMIN_LS_KEY){initAdminAccess();if(S.gameStarted)render()}});addEventListener('pagehide',()=>{try{conn?.close();peer?.destroy()}catch(_){}});
 addEventListener('load',()=>{hydrateStatic();initAdminAccess();recalcBoard()});
 onkeydown=e=>{
-  if(e.key==='F9'){if(!S.hasAdminAccess)return;e.preventDefault();toggleAdminMode();return}
+  if(e.key==='F9'){if(!S.hasAdminAccess||!S.gameStarted)return;e.preventDefault();toggleAdminMode();return}
   if(S.pendingMove)return;
   if(window.DisinfoSystem?.handleKeyDown(e))e.preventDefault();
 };
